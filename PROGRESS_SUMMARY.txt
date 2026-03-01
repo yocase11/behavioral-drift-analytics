@@ -1,0 +1,51 @@
+Progress Summary - Trader Behavioural Risk Dashboard
+Date: 2026-03-01
+
+Summary of work completed so far:
+
+- Project scaffold and documentation
+  - Initial repo, README and requirements created.
+
+- Data generation and feature engineering
+  - `data_simulation.py`: synthetic trader simulation producing `simulated_trades.csv`.
+  - `feature_engineering.py`: computes behavioural features and rolling metrics, writes `engineered_trades.csv`.
+
+- Model pipeline
+  - `model_training.py`: trains models (XGBoost etc.), saves `xgboost_model.joblib` / `scaler.pkl`.
+  - `evaluation_metrics.py`: evaluation helpers (accuracy, precision, recall, AUC).
+
+- Explainability and analysis
+  - `explainability.py`: SHAP analysis and per-trader summaries.
+
+- Dashboard and UI
+  - `dashboard_app.py`: main Dash app with interactive layout:
+    - KPI panel (TSI, Irrational Prob, Model Conf, Cumulative PnL, Leverage Esc %, Percentile)
+    - Overview summary text placed above the drift timeline (risk tier, capital at risk, forecast details)
+    - Charts: Drift timeline (with accel, volatility, forecast overlay), Behavioural contributors, TSI distribution, SHAP waterfall, Cohort heatmap
+    - Intervention button that logs to `interventions.csv`
+    - Cohort comparison and risk tier / capital-at-risk summary
+  - UI improvements: migrated to Dash Bootstrap Components (Cyborg theme) and implemented compact horizontal KPI cards.
+
+- AI assistant integration
+  - `ai_bot.py`: helper that calls local LLM endpoint at http://127.0.0.1:1234/v1/chat/completions with a behaviour-focused system prompt.
+  - Dashboard integrated AI controls:
+    - `Generate Insight` (uses trader context to request concise behavioural suggestions)
+    - Chat UI (input + `Send`) with `chat-history` and callbacks wired to `ai_bot`.
+
+- Persistence, logging and tests
+  - Interventions are appended to `interventions.csv`.
+  - Helper/test scripts: `test_ai.py`, `test_intervention.py`, `debug_dashboard.py`.
+
+- Files added/modified (non-exhaustive)
+  - Added: `ai_bot.py`, `PROGRESS_SUMMARY.txt`
+  - Modified: `dashboard_app.py`, `requirements.txt` (dependencies installed), various existing modules for integration.
+
+Current status and next recommended steps
+- Verified the dashboard runs locally (http://127.0.0.1:8050/) and reflected UI changes. Ensure the local LLM server is running at http://127.0.0.1:1234 for AI features.
+- Options to continue:
+  1) Persist chat history per trader and add timestamps.
+  2) Improve chat UI (auto-scroll, better message bubbles, colors).
+  3) Tune the AI system prompt for stricter risk/safety guidance.
+  4) Add more tests and CI.
+
+If you want, I can implement any of the next steps above — tell me which.

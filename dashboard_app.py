@@ -25,6 +25,8 @@ from behavioral_framework import BehavioralAnalysisFramework
 
 # use a polished Bootstrap theme (cyborg for dark, or BOOTSTRAP for light)
 app = dash.Dash(__name__, external_stylesheets=[dbc.themes.CYBORG])
+# expose the underlying Flask server for WSGI deployments (gunicorn on Render)
+server = app.server
 
 # inject a small style block for UI tweaks
 app.index_string = app.index_string.replace(

@@ -6,3 +6,4 @@ dash
 plotly
 shap
 requests
+gunicorn
